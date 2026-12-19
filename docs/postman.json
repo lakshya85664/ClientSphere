@@ -1,0 +1,524 @@
+{
+  "info": {
+    "name": "ClientSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3500/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "action",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "GET /ready",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/ready",
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/login",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"org\": \"atlas\",\n  \"id\": \"admin\",\n  \"secret\": \"{{password}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /logout",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/logout"
+      }
+    },
+    {
+      "name": "POST /refresh",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/refresh"
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/me"
+      }
+    },
+    {
+      "name": "GET /records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/records?type=deal"
+      }
+    },
+    {
+      "name": "POST /records",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kind\": \"deal\",\n  \"name\": \"Demo opportunity\",\n  \"amount\": 1000\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /records/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/records/{{id}}"
+      }
+    },
+    {
+      "name": "PATCH /records/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /records/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"version\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/events",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"Note\",\n  \"body\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/link",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/link",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/share",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/share",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"member\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/assign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/assign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"example\",\n  \"version\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /forecast",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/forecast"
+      }
+    },
+    {
+      "name": "GET /priority",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/priority"
+      }
+    },
+    {
+      "name": "POST /imports",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/imports",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"csv_text\": \"name,email\\nSample Person,sample@example.test\",\n  \"commit\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /pipelines",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pipelines"
+      }
+    },
+    {
+      "name": "POST /pipelines",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pipelines",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slug\": \"renewals\",\n  \"name\": \"Renewals\",\n  \"discovery\": 20,\n  \"qualified\": 50,\n  \"proposal\": 80\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /pipelines/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/pipelines/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"example\",\n  \"discovery\": 1,\n  \"qualified\": 1,\n  \"proposal\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /pipelines/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/pipelines/{{id}}"
+      }
+    },
+    {
+      "name": "GET /owners",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/owners"
+      }
+    },
+    {
+      "name": "GET /operations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/operations"
+      }
+    },
+    {
+      "name": "GET /diagnostics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/diagnostics"
+      }
+    },
+    {
+      "name": "POST /rules",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/rules",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stage\": \"Discovery\",\n  \"minimum\": 1,\n  \"delay\": 1,\n  \"title\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /rules/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/rules/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"enabled\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /rules/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/rules/{{id}}"
+      }
+    },
+    {
+      "name": "POST /jobs/{id}/retry",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/jobs/{{id}}/retry"
+      }
+    },
+    {
+      "name": "GET /records/{id}/actions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/records/{{id}}/actions"
+      }
+    },
+    {
+      "name": "POST /records/{id}/tasks",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"example\",\n  \"key\": \"{{id}}\",\n  \"due\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/consent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/consent",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"consent\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /records/{id}/suggest",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/suggest",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"Suggest a follow up task\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /records/{id}/actions/{action}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/records/{{id}}/actions/{{action}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"command\": \"approve\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /hooks/capture",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/hooks/capture",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"name\": \"example\",\n  \"email\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /hooks/call",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/hooks/call",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"parent\": \"{{id}}\",\n  \"body\": \"example\"\n}"
+        }
+      }
+    }
+  ]
+}

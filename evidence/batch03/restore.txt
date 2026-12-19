@@ -1,0 +1,14 @@
+  kind   | count 
+---------+-------
+ company |     2
+ contact |     1
+ deal    |     6
+ lead    |     1
+(4 rows)
+
+ orphan_links 
+--------------
+            0
+(1 row)
+
+PASS restore into isolated database

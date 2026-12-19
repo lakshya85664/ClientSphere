@@ -1,0 +1,108 @@
+
+> test
+> node --test tests/*.mjs
+
+{"trace":"63b8e935-d1f2-4264-8a50-54abe50e9759","route":"/login","status":200,"ms":187}
+{"trace":"6cf75ad6-287c-49d7-9044-cffd0918e550","route":"/login","status":200,"ms":28}
+{"trace":"385cff92-1363-43b6-b858-3c1a3fe33e99","route":"/login","status":200,"ms":20}
+{"trace":"2a187b2f-1223-4d24-a043-2edfb939ec8f","route":"/records","status":200,"ms":67}
+{"trace":"f6fb2b4c-5646-459b-8a7c-39699a7b609e","route":"/records","status":401,"ms":17}
+{"trace":"ce238683-e5c4-486b-8af9-283e3d23d9f5","route":"/login","status":200,"ms":18}
+{"trace":"b4b57571-a5c0-40c3-a985-63db0cb42546","route":"/refresh","status":200,"ms":39}
+{"trace":"c2d1cda1-528e-49c6-a1f7-bfa2ba0edc0c","route":"/records","status":401,"ms":23}
+{"trace":"808bfb35-9b36-4f9d-8138-bbbb8b45e54f","route":"/logout","status":200,"ms":18}
+{"trace":"250e7d83-b523-4f50-aa42-f0c8da44516b","route":"/records","status":401,"ms":15}
+✔ authentication and rotation (225.018566ms)
+{"trace":"9a631514-e8ea-45d6-9bff-32c773cf619f","route":"/records","status":200,"ms":24}
+{"trace":"926df2b5-7c26-433b-ba60-a3d805f8d966","route":"/login","status":200,"ms":17}
+{"trace":"4f720742-c169-44fa-b175-cbc660ca0b6d","route":"/records","status":200,"ms":22}
+{"trace":"c6663b5b-5124-4c3a-a882-53d97568c12b","route":"/records/:id","status":404,"ms":17}
+{"trace":"621d2b4a-3944-49e9-a03e-a3f91472ab2c","route":"/login","status":200,"ms":15}
+{"trace":"4d9b6e62-eb0e-45fb-bfd6-244f8b36e83b","route":"/records/:id","status":404,"ms":20}
+✔ tenant, team and manager visibility (170.314773ms)
+{"trace":"0bcd6d30-50bd-41b3-8bce-7252f761256b","route":"/records/:id","status":404,"ms":10}
+{"trace":"4d7cfe70-3119-419d-a739-407f4d483a4a","route":"/records/:id/share","status":403,"ms":25}
+{"trace":"6a812018-ee46-4ddf-9231-5f5b3aa1f528","route":"/records/:id/share","status":200,"ms":21}
+{"trace":"8c8b59ab-0d83-4c21-b881-d2483ae6e2a5","route":"/records/:id","status":200,"ms":20}
+{"trace":"38860b2f-9865-4627-8a98-11e701bbea0a","route":"/records/:id/share","status":403,"ms":10}
+{"trace":"06ba7db1-9f8d-4122-943f-fb17cdf0b6fe","route":"/records/:id/share","status":200,"ms":11}
+{"trace":"5a805db3-0b75-4f12-80ca-c921cf376906","route":"/records/:id","status":404,"ms":7}
+✔ share, block delegation, revoke (153.193601ms)
+{"trace":"1fab0b55-53dc-45aa-be61-6f56ce7f7555","route":"/records/:id","status":422,"ms":16}
+{"trace":"7f31caf1-2506-4e5b-83b6-b430aaad157e","route":"/records/:id","status":200,"ms":60}
+{"trace":"1f37f59c-5dd1-4665-9e77-6dc23bbe4697","route":"/records/:id","status":409,"ms":29}
+✔ stale concurrent writes and invalid transition (150.076102ms)
+{"trace":"20e2311e-d59c-4aa8-8a9a-9d0385031388","route":"/login","status":200,"ms":12}
+{"trace":"7a50d07b-a7a6-4d19-a7e2-46fa405ca370","route":"/records","status":200,"ms":17}
+{"trace":"3e2550fc-a123-4ba2-8f0c-5e3faaf3dc1f","route":"/records/:id","status":200,"ms":13}
+{"trace":"9f442f73-abdf-40c0-befc-5a2c528fdb83","route":"/records/:id","status":403,"ms":14}
+{"trace":"d42ef25a-5234-4465-aba9-6fe9003cbb1a","route":"/records/:id/link","status":400,"ms":12}
+{"trace":"e26771f2-f1b1-4270-a29f-d6bbbb39e89f","route":"/records/:id","status":404,"ms":6}
+✔ relationship integrity and field restriction (112.071307ms)
+{"trace":"d9b4db4d-00a1-4a0c-b74b-23ee3b3e1c83","route":"/records","status":409,"ms":20}
+{"trace":"af488ca7-04f2-41b0-8d7e-15cbba3c8452","route":"/records","status":400,"ms":8}
+✔ case insensitive duplicate and input validation (40.464757ms)
+{"trace":"bbba9ef7-5028-4acd-8a79-068174505f0e","route":"/records","status":200,"ms":6}
+{"trace":"408a8486-3bd7-4a94-a664-125577ec8ff5","route":"/records/:id/events","status":200,"ms":6}
+{"trace":"0bb55f9b-392b-4ba0-8e68-4796c6ab2365","route":"/records/:id","status":200,"ms":14}
+{"trace":"82ad080d-2347-4486-a2da-bbd6955efa34","route":"/records/:id","status":200,"ms":18}
+{"trace":"4c5bcd0c-9890-45c3-9cdd-6cb13b2a23aa","route":"/records/:id","status":404,"ms":9}
+✔ create, activity, delete cascade (74.804083ms)
+{"trace":"4acb94a0-48ed-4dfb-9eb2-97e327ec9b21","route":"/login","status":200,"ms":121}
+{"trace":"269b8312-902d-45bf-abd4-fd3a1a6e5c07","route":"/login","status":200,"ms":13}
+{"trace":"24d7a513-aae9-4d9b-97aa-37017ea5dd07","route":"/login","status":200,"ms":19}
+{"trace":"a41eb1ea-4666-4ee9-a88c-822f0d332e77","route":"/login","status":200,"ms":11}
+{"trace":"dc2f56ef-27f8-4a98-9777-ebac3fd6371d","route":"/rules","status":403,"ms":12}
+{"trace":"da58af65-1687-4f58-a031-756b2a659698","route":"/rules","status":200,"ms":25}
+{"trace":"46511198-3486-4871-9b03-caa4d6204050","route":"/records","status":200,"ms":30}
+{"trace":"0f514181-b330-494c-af5e-2df4ba470a8a","route":"/records/:id","status":200,"ms":90}
+{"trace":"ff083bef-e325-4168-b3ae-933c2ba8716c","route":"/operations","status":200,"ms":51}
+{"trace":"28a96e67-3ac7-45ad-9d04-ea5172678bd4","route":"/jobs/:id/retry","status":200,"ms":18}
+{"trace":"1fe6355e-fbd3-4377-8d29-4f99a492ea27","route":"/records/:id/actions","status":200,"ms":27}
+{"trace":"7d029bcb-da53-41d4-9915-37d455ac705a","route":"/operations","status":200,"ms":26}
+✔ rules respect role and recover after three failures without duplicate effects (517.911364ms)
+{"trace":"aa0717bd-8e82-497e-92e0-2baf193a7391","route":"/records","status":200,"ms":20}
+{"trace":"7374d81e-8e25-4caa-959e-670b7834a2bd","route":"/records/:id/events","status":200,"ms":16}
+{"trace":"cc326aed-e2be-4a8b-9adc-dcffb06fbd05","route":"/records/:id/suggest","status":404,"ms":13}
+{"trace":"42494959-7744-4a9c-9564-66867086a70b","route":"/records/:id/suggest","status":200,"ms":29}
+{"trace":"1d54fad3-db01-451d-a680-2044afeba58a","route":"/records/:id/suggest","status":200,"ms":20}
+{"trace":"7a4f70c3-47c2-4023-a33b-6cc620aae831","route":"/records/:id/actions/:action","status":403,"ms":16}
+{"trace":"aeb32501-f172-4a17-9cf9-65c5d070d574","route":"/records/:id/consent","status":200,"ms":14}
+{"trace":"56a9febe-c2ae-4940-8412-fbba831fd04d","route":"/records/:id/share","status":200,"ms":23}
+{"trace":"8a80c5af-05da-42e7-8ea6-b2e727451634","route":"/records/:id/actions/:action","status":404,"ms":21}
+{"trace":"80a4fbde-f152-41e7-8ff7-df296e5adc6c","route":"/records/:id/share","status":200,"ms":28}
+{"trace":"4977b431-be7f-47f2-b718-edb8e3071930","route":"/records/:id/suggest","status":404,"ms":21}
+{"trace":"75e9dc81-4459-49b3-97ac-79c19c0c8b7f","route":"/records/:id/actions/:action","status":200,"ms":32}
+{"trace":"fcb9f5fd-4597-4b48-a658-f9a8a2efbe42","route":"/records/:id/actions/:action","status":200,"ms":13}
+{"trace":"fa62c1a1-fe05-4281-b273-a8fc602a9e9c","route":"/records/:id","status":200,"ms":13}
+{"trace":"95a78f41-09de-4345-ad80-8d499d29f568","route":"/records/:id/actions/:action","status":200,"ms":17}
+{"trace":"81c1e23d-8754-4827-a14c-49aa60f40710","route":"/records/:id/suggest","status":200,"ms":135}
+✔ agent requires consent, scoped evidence, approval, safe replay and cancellation (542.358276ms)
+{"trace":"f9bf8c99-cd6c-4ed4-9fd3-2a4097985a98","route":"/records","status":200,"ms":11}
+{"trace":"3574f016-7220-4954-b482-ad39a01fd325","route":"/records/:id/tasks","status":200,"ms":27}
+{"trace":"0c1ef638-e710-4a62-8d23-8423ac2cd209","route":"/records/:id/tasks","status":200,"ms":13}
+{"trace":"7d87e551-abe2-4bfd-87a3-5576e2a52b54","route":"/records/:id/tasks","status":409,"ms":19}
+{"trace":"3a2ef5d6-4250-4cf7-949e-a2dc8eff1660","route":"/records/:id/actions/:action","status":200,"ms":20}
+✔ manual task idempotency, stale key and completion (129.693044ms)
+{"trace":"41575ffb-a858-4a92-9d55-e005753f8927","route":"/records","status":200,"ms":9}
+{"trace":"6e568cb4-0d90-4285-b385-d68ae683bd4e","route":"/hooks/:type","status":401,"ms":2}
+{"trace":"05c072b3-8451-4e50-86d1-6067947bbd49","route":"/hooks/:type","status":200,"ms":14}
+{"trace":"a3aca045-e0dc-4900-b098-1480c66bee25","route":"/hooks/:type","status":200,"ms":8}
+{"trace":"b1665499-7daf-4fc8-b6bb-551a7f7b25f8","route":"/hooks/:type","status":401,"ms":2}
+{"trace":"a9d6de88-8d07-4191-8065-3cb6df975bdd","route":"/hooks/:type","status":200,"ms":7}
+{"trace":"fbc1fee1-da3b-4bf1-bf4a-d60aba2fd6f7","route":"/hooks/:type","status":200,"ms":18}
+✔ signed capture and telephony replay and tampering (103.630839ms)
+✔ repeat migration preserves existing data and keys (29.913856ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13466.251467
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

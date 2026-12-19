@@ -1,0 +1,9 @@
+PASS containers
+PASS worker
+PASS node
+PASS python
+PASS redis
+PASS atlas session, records, forecast and preview via web proxy
+PASS orbit session, records, forecast and preview via web proxy
+PASS assistant, approval and replay through PostgreSQL
+BATCH 02 PASS

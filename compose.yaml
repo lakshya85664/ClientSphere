@@ -1,0 +1,81 @@
+name: clientsphere06
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: clientsphere
+      POSTGRES_DB: clientsphere
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run python scripts/setup.py}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U clientsphere -d clientsphere"]
+      interval: 4s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: [cache:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  intelligence:
+    build: ./intelligence
+    environment:
+      MODEL_PROVIDER: ${MODEL_PROVIDER:-local}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://127.0.0.1:8500/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: .
+    image: clientsphere06-node:batch3
+    command: node api/server.mjs
+    environment:
+      HOOK_KEY: ${HOOK_KEY:-}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      APP_KEY: ${APP_KEY:?Run python scripts/setup.py}
+      DATABASE_URL: postgres://clientsphere:${DB_PASSWORD}@postgres:5432/clientsphere
+      REDIS_URL: redis://redis:6379
+      INTELLIGENCE: http://intelligence:8500
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4500/api/v1/ready').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  worker:
+    image: clientsphere06-node:batch3
+    pull_policy: never
+    command: node api/worker.mjs
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://clientsphere:${DB_PASSWORD}@postgres:5432/clientsphere
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","process.exit(Date.now()-require('fs').statSync('/tmp/pulse').mtimeMs<20000?0:1)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    image: clientsphere06-node:batch3
+    pull_policy: never
+    ports: ["127.0.0.1:3500:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+volumes:
+  data: {}
+  cache: {}

@@ -1,0 +1,38 @@
+BEGIN
+                                                  QUERY PLAN                                                  
+--------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.19..1.19 rows=1 width=92) (actual time=2.885..2.887 rows=6 loops=1)
+   Buffers: shared hit=4
+   ->  Sort  (cost=1.19..1.19 rows=1 width=92) (actual time=2.608..2.609 rows=6 loops=1)
+         Sort Key: created DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=4
+         ->  Seq Scan on records  (cost=0.00..1.18 rows=1 width=92) (actual time=0.537..0.542 rows=6 loops=1)
+               Filter: ((org = 'atlas'::text) AND (pipeline = 'default'::text) AND (kind = 'deal'::text))
+               Rows Removed by Filter: 4
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=191
+ Planning Time: 12.330 ms
+ Execution Time: 3.201 ms
+(14 rows)
+
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Limit  (cost=1.36..1.36 rows=1 width=72) (actual time=0.096..0.099 rows=22 loops=1)
+   Buffers: shared hit=1
+   ->  Sort  (cost=1.36..1.36 rows=1 width=72) (actual time=0.094..0.096 rows=22 loops=1)
+         Sort Key: created DESC
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=1
+         ->  Seq Scan on audit  (cost=0.00..1.35 rows=1 width=72) (actual time=0.067..0.071 rows=22 loops=1)
+               Filter: (org = 'atlas'::text)
+               Rows Removed by Filter: 6
+               Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=26 read=1 dirtied=2
+ Planning Time: 2.079 ms
+ Execution Time: 0.129 ms
+(14 rows)
+
+ROLLBACK

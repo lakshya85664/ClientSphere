@@ -1,0 +1,63 @@
+
+> test
+> node --test tests/*.mjs
+
+{"trace":"3643f42b-e9f0-43fb-a86b-f610a2f94ef4","route":"/login","status":200,"ms":88}
+{"trace":"d59a7682-b82b-4582-91b9-a858b2784c26","route":"/login","status":200,"ms":5}
+{"trace":"0e83728b-aed1-4728-8122-ba4c59e10f90","route":"/login","status":200,"ms":5}
+{"trace":"5da0c8c2-9ec3-4573-babe-7db77e5a386b","route":"/records","status":200,"ms":17}
+{"trace":"792373a1-fbbf-4af8-bf45-1b8775f9fce6","route":"/records","status":401,"ms":4}
+{"trace":"1f76a781-c885-4531-8d53-b3026f923ea0","route":"/login","status":200,"ms":4}
+{"trace":"3da66108-588c-47f6-bdd9-5f7317ebeafa","route":"/refresh","status":200,"ms":7}
+{"trace":"8ebdf284-7c89-4871-93b0-640425737d3c","route":"/records","status":401,"ms":4}
+{"trace":"c5496707-3976-4801-9e0b-65a878030ac0","route":"/logout","status":200,"ms":5}
+{"trace":"d84a1594-4f2b-4609-bbfc-296b5dc500aa","route":"/records","status":401,"ms":3}
+✔ authentication and rotation (57.274994ms)
+{"trace":"a835459d-6ec6-4a9f-8038-355bbe45a7d3","route":"/records","status":200,"ms":7}
+{"trace":"935eecd6-61fc-4087-bf80-52590b740b05","route":"/login","status":200,"ms":3}
+{"trace":"4cc86f60-07a9-433b-827b-ce5fcbb62559","route":"/records","status":200,"ms":7}
+{"trace":"ce8036be-b60b-43af-845f-1aa0f8dc7ff3","route":"/records/:id","status":404,"ms":8}
+{"trace":"523e9a84-0590-49d1-99c9-13d9f39a983c","route":"/login","status":200,"ms":5}
+{"trace":"17cb699c-7766-412f-b2f8-840e5e340dcd","route":"/records/:id","status":404,"ms":4}
+✔ tenant, team and manager visibility (53.808821ms)
+{"trace":"2c2127fc-671f-448e-b80f-99efd301badb","route":"/records/:id","status":404,"ms":4}
+{"trace":"719f9234-db6e-460c-9036-5396a84ff9d4","route":"/records/:id/share","status":403,"ms":7}
+{"trace":"28a1cf3c-85d3-4b07-a8f0-6a21fbf55bc3","route":"/records/:id/share","status":200,"ms":6}
+{"trace":"c900bd82-8ab7-419a-910b-8e6d15cb86e5","route":"/records/:id","status":200,"ms":8}
+{"trace":"1d005d51-6eab-4af9-9d03-972a9f018ede","route":"/records/:id/share","status":403,"ms":6}
+{"trace":"d02ddc59-18bb-42b4-9747-efaca4e5ca33","route":"/records/:id/share","status":200,"ms":9}
+{"trace":"cc662ea3-01ae-469f-b904-f32473d4c0f4","route":"/records/:id","status":404,"ms":4}
+✔ share, block delegation, revoke (66.265498ms)
+{"trace":"4cc6eadd-8b91-4e5c-badb-15915785afe3","route":"/records/:id","status":422,"ms":6}
+{"trace":"55caa494-c26e-4dbd-ac8b-5657dad95a15","route":"/records/:id","status":200,"ms":8}
+{"trace":"0b102031-776f-43f6-b982-4766fee182e2","route":"/records/:id","status":409,"ms":5}
+✔ stale concurrent writes and invalid transition (28.305195ms)
+{"trace":"efd10d09-212c-41ca-8310-db5749d9fac7","route":"/login","status":200,"ms":4}
+{"trace":"4d79e37e-f070-4161-a208-9019cafaa7b6","route":"/records","status":200,"ms":9}
+{"trace":"fe80c8c5-7762-441a-b3b9-6fe5faf15ee2","route":"/records/:id","status":200,"ms":13}
+{"trace":"414ff762-bbb2-4588-86a2-a037aba74e1f","route":"/records/:id","status":403,"ms":8}
+{"trace":"90e67d16-42a9-46d3-a1c8-286faa5edbc7","route":"/records/:id/link","status":400,"ms":17}
+{"trace":"be329a57-31e1-403c-bc09-6d3911217815","route":"/records/:id","status":404,"ms":11}
+✔ relationship integrity and field restriction (111.882325ms)
+{"trace":"16ad5126-c447-43d9-8c14-2869dac1f0b7","route":"/records","status":409,"ms":15}
+{"trace":"fcd9718a-372e-4991-a9ba-346a68e7b82f","route":"/records","status":400,"ms":10}
+✔ case insensitive duplicate and input validation (39.171359ms)
+{"trace":"8ff8f616-cbf7-4a68-b636-71c7166af600","route":"/records","status":200,"ms":18}
+{"trace":"21d3f958-60ba-4fc2-97a0-f3f781cd8d01","route":"/records/:id/events","status":200,"ms":10}
+{"trace":"18de4097-64a7-40e3-a708-a944c51ec402","route":"/records/:id","status":200,"ms":15}
+{"trace":"c52e38b1-4235-45b1-98dd-97e3d3b6d138","route":"/records/:id","status":200,"ms":25}
+{"trace":"1d714c49-90c9-4bf4-8ac9-5ab81d25e463","route":"/records/:id","status":404,"ms":6}
+✔ create, activity, delete cascade (95.997917ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8399.292725
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

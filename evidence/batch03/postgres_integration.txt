@@ -1,0 +1,139 @@
+
+> test
+> node --test --test-concurrency=1 tests/*.mjs
+
+{"trace":"08b75629-0cfb-4a4d-acc1-bbca542e1d18","route":"/login","status":200,"ms":19}
+{"trace":"a7e95c6b-a84a-45fe-8ca9-72f2aa2ba920","route":"/login","status":200,"ms":4}
+{"trace":"3e5aa4ee-c347-43c4-9179-10984c49187c","route":"/login","status":200,"ms":4}
+{"trace":"2a625de5-ee9e-4856-819d-975946087903","route":"/records","status":200,"ms":11}
+{"trace":"5572514a-0c63-4cf1-b6fb-519da42519a0","route":"/records","status":401,"ms":3}
+{"trace":"1c29808d-475a-47a3-96be-c6c8de84f86b","route":"/login","status":200,"ms":3}
+{"trace":"519d0620-a898-4cb6-ab46-da1cc5554dc1","route":"/refresh","status":200,"ms":4}
+{"trace":"9be83ced-4814-4995-b465-81c62538fb9c","route":"/records","status":401,"ms":2}
+{"trace":"0fc12833-54e9-48a3-89df-40bc176c289a","route":"/logout","status":200,"ms":4}
+{"trace":"e418547a-9051-461d-93e8-1eeeb8565acb","route":"/records","status":401,"ms":2}
+✔ authentication and rotation (30.566558ms)
+{"trace":"86e7b49b-7116-4398-807e-a39cb99b4084","route":"/records","status":200,"ms":4}
+{"trace":"8902c9f6-e4dc-4d35-b329-7283d57cde7d","route":"/login","status":200,"ms":3}
+{"trace":"af2b5bcb-cde1-4461-bac9-ed80ebf14396","route":"/records","status":200,"ms":5}
+{"trace":"b69c8265-f389-4397-9bdd-a20fe85a0e8c","route":"/records/:id","status":404,"ms":3}
+{"trace":"879c60b1-32ee-4258-bc69-5621f3857c49","route":"/login","status":200,"ms":3}
+{"trace":"67ed68ad-55fc-414d-8440-ddbbcb2611e6","route":"/records/:id","status":404,"ms":2}
+✔ tenant, team and manager visibility (31.747445ms)
+{"trace":"bd04b400-8ee9-43e4-98ea-f537b47448c1","route":"/records/:id","status":404,"ms":2}
+{"trace":"9cb2d1a1-c9d6-4cef-8afe-a1c858596d57","route":"/records/:id/share","status":403,"ms":4}
+{"trace":"c1285070-ce94-434f-b09e-ca48b0cbfa3c","route":"/records/:id/share","status":200,"ms":6}
+{"trace":"4e9c118d-b2a5-4198-a1d7-dd97c8032449","route":"/records/:id","status":200,"ms":7}
+{"trace":"91c3a508-f9a5-4a51-beb1-9ec8302c4995","route":"/records/:id/share","status":403,"ms":2}
+{"trace":"71db6f96-34ea-480b-b7a2-b849a57c4b64","route":"/records/:id/share","status":200,"ms":5}
+{"trace":"c0b47631-f201-49d7-91d0-e6e71fe73517","route":"/records/:id","status":404,"ms":3}
+✔ share, block delegation, revoke (37.927118ms)
+{"trace":"5ea3fdd4-b624-4c2a-a13d-71f18ab69317","route":"/records/:id","status":422,"ms":4}
+{"trace":"68fe7628-347f-4700-a3a6-392e920ef0bc","route":"/records/:id","status":200,"ms":9}
+{"trace":"3bcc8100-cfbd-4f65-ac95-cce81b01e41a","route":"/records/:id","status":409,"ms":20}
+✔ stale concurrent writes and invalid transition (28.924523ms)
+{"trace":"f08a7d2f-79e6-4718-a151-228f33c45b22","route":"/login","status":200,"ms":4}
+{"trace":"2f95db66-6d99-42c3-99c1-a060385fd57b","route":"/records","status":200,"ms":9}
+{"trace":"6ff1d48c-c58e-4191-b138-df02f21e7756","route":"/records/:id","status":200,"ms":6}
+{"trace":"f0ef5935-31ca-488a-92c7-da4dee6e9ec3","route":"/records/:id","status":403,"ms":3}
+{"trace":"8f372083-b621-4735-88a6-50cbdb7b60cb","route":"/records/:id/link","status":400,"ms":3}
+{"trace":"b088beac-10cb-4d52-938e-254af6dfdc83","route":"/records/:id","status":404,"ms":3}
+✔ relationship integrity and field restriction (37.141471ms)
+{"trace":"8bb5e36e-6809-4ba5-a536-f85ca6137a0e","route":"/records","status":409,"ms":6}
+{"trace":"9f73b26d-091e-4f17-9c19-cdee273b6211","route":"/records","status":400,"ms":3}
+✔ case insensitive duplicate and input validation (13.048021ms)
+{"trace":"6839d3d3-3491-4d5f-8a5d-98d2f7ad00ce","route":"/records","status":200,"ms":5}
+{"trace":"4a6bb91b-43be-46fd-93d0-90b5448f0044","route":"/records/:id/events","status":200,"ms":4}
+{"trace":"129296c9-c80d-4d9b-a887-f554afd1174f","route":"/records/:id","status":200,"ms":6}
+{"trace":"5bb43c1f-466b-497a-b3e5-0bdf85481556","route":"/records/:id","status":200,"ms":7}
+{"trace":"f178d43e-0e68-4d60-9605-ebd88b858f40","route":"/records/:id","status":404,"ms":3}
+✔ create, activity, delete cascade (33.938473ms)
+{"trace":"79b4a147-09e7-4bf6-a6b9-8976ec5d498e","route":"/login","status":200,"ms":17}
+{"trace":"37fe42e5-beca-4afd-a393-98b87d09e2f8","route":"/login","status":200,"ms":4}
+{"trace":"9f757f21-95bc-4318-8092-f0490c940d90","route":"/login","status":200,"ms":3}
+{"trace":"673e4c05-2216-4c86-a04f-209120ddfbbc","route":"/login","status":200,"ms":3}
+{"trace":"21c98737-5eed-4302-b999-4d4905f0275b","route":"/rules","status":403,"ms":4}
+{"trace":"d9b04c94-7224-4857-b79c-ef7b81fbd543","route":"/rules","status":200,"ms":6}
+{"trace":"56ed78d8-8c46-49cf-9f8b-9e5d8a7b7e12","route":"/records","status":200,"ms":7}
+{"trace":"bda06798-bb39-476a-b9f4-18650480e5fb","route":"/records/:id","status":200,"ms":10}
+{"trace":"d970658e-2653-4e94-97a7-23a3a1d03dff","route":"/operations","status":200,"ms":8}
+{"trace":"186b1088-dd2b-48aa-90ca-c3ad5a1e6196","route":"/jobs/:id/retry","status":200,"ms":4}
+{"trace":"7b518db2-f9c1-48a5-b2ed-ba28135b1a48","route":"/records/:id/actions","status":200,"ms":4}
+{"trace":"b063f801-2fe1-4fef-98b0-840060415a22","route":"/operations","status":200,"ms":3}
+✔ rules respect role and recover after three failures without duplicate effects (81.425487ms)
+{"trace":"81ff42dc-a7b2-4e0d-9b06-ba910c0106fe","route":"/records","status":200,"ms":5}
+{"trace":"258fa58b-8966-4872-9077-c818c02d8007","route":"/records/:id/events","status":200,"ms":5}
+{"trace":"96ef3709-bafa-4a91-99b4-536e8b29495e","route":"/records/:id/suggest","status":404,"ms":4}
+{"trace":"e50ecaaf-540e-4e62-a495-0b890869434f","route":"/records/:id/suggest","status":200,"ms":7}
+{"trace":"dd762997-2326-4200-b739-a60502b0a5bf","route":"/records/:id/suggest","status":200,"ms":6}
+{"trace":"876def80-673c-44ed-9f5b-6a526f07aa90","route":"/records/:id/actions/:action","status":403,"ms":4}
+{"trace":"9ad46b2d-2c0a-4c79-943c-158a4e3e0146","route":"/records/:id/consent","status":200,"ms":4}
+{"trace":"e14f2417-30f0-4d30-b154-c8b092bf5bfb","route":"/records/:id/share","status":200,"ms":5}
+{"trace":"9421a4d6-8bdc-465b-aee3-3ef74b0ac6d5","route":"/records/:id/actions/:action","status":404,"ms":4}
+{"trace":"4f1a13eb-76bd-4b08-bc8c-17e2c5564878","route":"/records/:id/share","status":200,"ms":5}
+{"trace":"94d93873-9336-4a11-9826-81c7f03a8085","route":"/records/:id/suggest","status":404,"ms":2}
+{"trace":"6149be4f-5808-47c9-a18a-a16621080be6","route":"/records/:id/actions/:action","status":200,"ms":6}
+{"trace":"cc634683-ca8f-4ff0-a292-1614e6ed9b32","route":"/records/:id/actions/:action","status":200,"ms":4}
+{"trace":"c9f627fc-6c5b-40e1-85c6-3a4b719be32a","route":"/records/:id","status":200,"ms":5}
+{"trace":"d43dacba-f8ee-4751-8154-25c2ac3dddc2","route":"/records/:id/actions/:action","status":200,"ms":6}
+{"trace":"f6b38845-05d9-45d1-a943-648fa4dfb2c3","route":"/records/:id/suggest","status":200,"ms":126}
+✔ agent requires consent, scoped evidence, approval, safe replay and cancellation (222.222551ms)
+{"trace":"8e8abea4-1fa3-42ed-915b-e6a8adf160bf","route":"/records","status":200,"ms":5}
+{"trace":"0f95ea98-2947-4920-8df0-ca5bf080ff5f","route":"/records/:id/tasks","status":200,"ms":7}
+{"trace":"e1f1133b-b4a3-46b2-8f13-f11c3d1b3b59","route":"/records/:id/tasks","status":200,"ms":5}
+{"trace":"5b038125-d4a6-48fd-a733-762ff09aa401","route":"/records/:id/tasks","status":409,"ms":4}
+{"trace":"1600d7dd-dd4d-4c3e-a06a-2746fe2d19e9","route":"/records/:id/actions/:action","status":200,"ms":6}
+✔ manual task idempotency, stale key and completion (36.985324ms)
+{"trace":"ee1bdc6a-088e-404a-9916-66ac2c6b28cf","route":"/records","status":200,"ms":4}
+{"trace":"e7d7e4db-99c4-47e5-8e61-a0505ecbecef","route":"/hooks/:type","status":401,"ms":1}
+{"trace":"49ebc8ae-f93c-4e3d-bc50-3796bfa300b7","route":"/hooks/:type","status":200,"ms":5}
+{"trace":"8f5c3739-5495-4498-b0ba-ba0c571f21cb","route":"/hooks/:type","status":200,"ms":2}
+{"trace":"e26978d4-87e5-4ec6-8154-38aaa2ee7f89","route":"/hooks/:type","status":401,"ms":0}
+{"trace":"1b19595f-4e95-4564-a01f-f334d98c3bac","route":"/hooks/:type","status":200,"ms":4}
+{"trace":"48faadb7-1086-4357-9a95-fe0f6efde723","route":"/hooks/:type","status":200,"ms":3}
+✔ signed capture and telephony replay and tampering (29.874562ms)
+✔ repeat migration preserves existing data and keys (6.404403ms)
+{"trace":"01cc4bc0-2d3c-4fb9-b654-bf441ae710eb","route":"/login","status":200,"ms":16}
+{"trace":"aebd3471-d378-4311-9d82-e37295c46026","route":"/login","status":200,"ms":4}
+{"trace":"cb77de01-1849-4f6c-be87-917a534ad4f1","route":"/login","status":200,"ms":4}
+{"trace":"506aea12-b770-4d02-81a3-5b4a73f7aceb","route":"/login","status":200,"ms":3}
+{"trace":"7a6fcd83-6376-4cd9-a2a0-caf0df1f93cd","route":"/login","status":200,"ms":4}
+{"trace":"1c5ea64b-c157-465f-81a5-3fb42d0676f7","route":"/pipelines","status":403,"ms":3}
+{"trace":"320ac9d0-31a5-47dc-aabe-934e4b560be7","route":"/pipelines","status":200,"ms":5}
+{"trace":"14442b28-eb9c-4d0d-b525-7aa9d18805c7","route":"/pipelines/:id","status":404,"ms":3}
+{"trace":"15ab1ace-c152-4bec-a9a0-a6f4fa81ff42","route":"/pipelines/:id","status":400,"ms":3}
+{"trace":"7de55a9a-4f3d-45be-abce-ca5475cbdab1","route":"/records","status":200,"ms":7}
+{"trace":"9c139a07-2f7b-459d-8ce1-91bd591c8655","route":"/records","status":404,"ms":2}
+{"trace":"2c108131-abb0-48d2-85ab-bfc465a8e1cb","route":"/forecast","status":200,"ms":7}
+{"trace":"93d194e9-032b-4c04-9e42-77eedb0febfc","route":"/pipelines/:id","status":409,"ms":3}
+{"trace":"751e3d5d-b1fa-44df-9996-ec09b24b6e29","route":"/records/:id","status":200,"ms":7}
+{"trace":"761a81e1-36e2-4a14-ae8f-594ffd953258","route":"/records/:id","status":200,"ms":6}
+{"trace":"f4ed5364-d850-4ccf-b9fc-af922a77b649","route":"/pipelines/:id","status":200,"ms":3}
+{"trace":"fc47acb8-1515-4835-aafc-c5e253c77213","route":"/pipelines/:id","status":409,"ms":1}
+✔ pipeline lifecycle and scoped forecast weight input (72.18102ms)
+{"trace":"99aac003-ff97-4fb7-afb9-c092d9e3cb36","route":"/records","status":200,"ms":4}
+{"trace":"a4e5e668-c1df-462a-a324-10de48defc11","route":"/records/:id/share","status":200,"ms":6}
+{"trace":"23209363-8521-42eb-a679-5bb3f4826677","route":"/records/:id/assign","status":403,"ms":2}
+{"trace":"3494c6ae-8d5b-40c0-9cfa-18fb98a73593","route":"/login","status":200,"ms":3}
+{"trace":"587427ba-c33c-47ac-b13f-134e9365f754","route":"/records/:id/assign","status":403,"ms":3}
+{"trace":"35909df0-5f92-4624-b71c-9915ad766376","route":"/records/:id/assign","status":200,"ms":6}
+{"trace":"74e44f6d-274d-45a4-a545-3905b6c3796f","route":"/records/:id","status":404,"ms":2}
+{"trace":"425f4c47-0eb8-4bd4-97e9-7d36c6264f56","route":"/records/:id","status":404,"ms":2}
+{"trace":"485b9b57-ccbe-4f7d-8030-c8fef472cf01","route":"/records/:id","status":200,"ms":6}
+{"trace":"a5f4b1c0-e4e8-4f86-a4c3-1c2dec27c4e3","route":"/records/:id/assign","status":200,"ms":11}
+{"trace":"da0cfba9-e120-42b8-87b4-63181b2dfabe","route":"/records/:id","status":404,"ms":4}
+✔ wrong assignment remediation revokes old team shares (67.299656ms)
+{"trace":"ddb794d1-4432-4d9b-8827-b2d8113dbed8","route":"/diagnostics","status":403,"ms":2}
+{"trace":"a04e151f-071c-4251-8355-80298b53fc5c","route":"/priority","status":200,"ms":2}
+{"trace":"196ee5e0-ee1d-432f-b1d4-817a03ef6e80","route":"/diagnostics","status":200,"ms":4}
+✔ scope priority and diagnostics (13.784401ms)
+✔ repeat upgrade 003 on populated data (5.920968ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2494.67318
+PASS PostgreSQL integration tests

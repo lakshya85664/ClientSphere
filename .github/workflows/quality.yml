@@ -1,0 +1,51 @@
+name: ClientSphere quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/setup.py --quiet
+      - run: docker compose build api intelligence
+      - run: docker compose up -d --no-build --wait --wait-timeout 180
+      - run: python scripts/snapshot.py
+      - run: python scripts/verify.py
+      - run: docker compose exec -T api npx tsc --noEmit --incremental false
+      - run: docker compose exec -T api npm audit --audit-level=high
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pip-audit playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Browser walkthrough on disposable CI database
+        run: |
+          export APP_KEY="$(grep '^APP_KEY=' .env | cut -d= -f2)"
+          python scripts/browser.py > evidence/batch03/browser.txt
+      - run: pip-audit -r intelligence/requirements.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch03
+          path: evidence/batch03
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: integration
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish immutable images
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          owner=${GITHUB_REPOSITORY_OWNER,,}
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t ghcr.io/$owner/clientsphere-node:$GITHUB_SHA .
+          docker build -t ghcr.io/$owner/clientsphere-intelligence:$GITHUB_SHA intelligence
+          docker push ghcr.io/$owner/clientsphere-node:$GITHUB_SHA
+          docker push ghcr.io/$owner/clientsphere-intelligence:$GITHUB_SHA

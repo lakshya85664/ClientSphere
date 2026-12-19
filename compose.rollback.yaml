@@ -1,0 +1,11 @@
+# Use only when the verified Batch 02 image is still present.
+services:
+  api:
+    image: clientsphere06-node:batch2
+    pull_policy: never
+  web:
+    image: clientsphere06-node:batch2
+    pull_policy: never
+  worker:
+    image: clientsphere06-node:batch2
+    pull_policy: never

@@ -1,0 +1,7 @@
+NAME                            IMAGE                         COMMAND                  SERVICE        CREATED         STATUS                   PORTS
+clientsphere06-api-1            clientsphere06-node:batch3    "docker-entrypoint.s…"   api            6 minutes ago   Up 6 minutes (healthy)   
+clientsphere06-intelligence-1   clientsphere06-intelligence   "python -m uvicorn m…"   intelligence   6 minutes ago   Up 6 minutes (healthy)   
+clientsphere06-postgres-1       postgres:17-alpine            "docker-entrypoint.s…"   postgres       4 hours ago     Up 4 hours (healthy)     5432/tcp
+clientsphere06-redis-1          redis:7-alpine                "docker-entrypoint.s…"   redis          4 hours ago     Up 4 hours (healthy)     6379/tcp
+clientsphere06-web-1            clientsphere06-node:batch3    "docker-entrypoint.s…"   web            6 minutes ago   Up 6 minutes (healthy)   127.0.0.1:3500->3000/tcp
+clientsphere06-worker-1         clientsphere06-node:batch3    "docker-entrypoint.s…"   worker         6 minutes ago   Up 6 minutes (healthy)   
