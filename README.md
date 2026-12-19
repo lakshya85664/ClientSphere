@@ -5,9 +5,31 @@
 [![Quality workflow](https://github.com/lakshya85664/ClientSphere/actions/workflows/quality.yml/badge.svg)](https://github.com/lakshya85664/ClientSphere/actions/workflows/quality.yml)
 
 Developer: Lakshya Paliwal  
-Technical Skills Evaluation | Batch 03 release candidate | 19 December 2026
+Technical Skills Evaluation | Batch 03 verified local release | 19 December 2026
 
-ClientSphere manages leads, contacts, companies, sales opportunities, pipeline forecasting, calendars and email sandbox proposals, workflow automation and AI-assisted follow-ups. All data is synthetic. The current release candidate runs on a local Docker stack. Release verification, real GitHub CI and temporary HTTPS evidence are supplied separately when executed.
+ClientSphere manages leads, contacts, companies, sales opportunities, pipeline forecasting, calendars and email sandbox proposals, workflow automation and AI-assisted follow-ups. All data is synthetic. The local release and temporary HTTPS demonstration passed verification on 19 December 2026. GitHub integration passed. Both commit-tagged GHCR images were published after retrying the publish job.
+
+## Verified release evidence
+
+| Resource | URL / result |
+|---|---|
+| GitHub | [lakshya85664/ClientSphere](https://github.com/lakshya85664/ClientSphere) |
+| Verified source | [ec77f12](https://github.com/lakshya85664/ClientSphere/commit/ec77f1276025cd7f4112c3b2592269330885a9ae) |
+| GitHub workflow | [ClientSphere quality run #2](https://github.com/lakshya85664/ClientSphere/actions/runs/50476329982) |
+| Local release | Batch 03 PASS, all six services healthy |
+| Integration job | Passed |
+| Image publishing | Passed on retry; both images use immutable SHA tag ec77f1276025cd7f4112c3b2592269330885a9ae |
+| HTTPS demo | [quartered-justifier-alone.ngrok-free.dev](https://quartered-justifier-alone.ngrok-free.dev) |
+| HTTPS check | PASS TLS, UI, health, readiness, unauthenticated denial and tenant session |
+
+Published image references:
+
+- `ghcr.io/lakshya85664/clientsphere-node:ec77f1276025cd7f4112c3b2592269330885a9ae`
+- `ghcr.io/lakshya85664/clientsphere-intelligence:ec77f1276025cd7f4112c3b2592269330885a9ae`
+
+All local release checks passed, including isolated backup restoration, real PostgreSQL tests, worker scheduling, query plans and both tenant sessions. The test command uses serial file execution (--test-concurrency=1) to reduce database-fixture resource contention. Dockerfiles label both images with their repository source.
+
+The HTTPS demonstration depends on the local Docker stack and ngrok tunnel remaining active. No permanent hosting or independent review is claimed.
 
 ## Features
 
@@ -146,7 +168,7 @@ python scripts\snapshot.py
 python scripts\db_verify.py --restore
 ```
 
-Workspace evidence in evidence/workspace03 includes 16 Node tests on PGlite, the same 16 on actual PostgreSQL 16.2, 13 Python tests, production/TypeScript build, desktop/mobile Chromium, pipeline settings and AI proposal approval. npm audit and pip-audit reported zero known vulnerabilities at the time of the run. Local verification and CI must be independently confirmed.
+Workspace evidence in evidence/workspace03 includes 16 Node tests on PGlite, the same 16 on actual PostgreSQL 16.2, 13 Python tests, production/TypeScript build, desktop/mobile Chromium, pipeline settings and AI proposal approval. npm audit and pip-audit reported zero known vulnerabilities at the time of the run. Windows release verification and GitHub integration passed on 19 December 2026. See the verified release evidence above.
 
 ## GitHub and CI/CD
 

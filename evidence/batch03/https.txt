@@ -1,0 +1,1 @@
+HTTPS PASS https://quartered-justifier-alone.ngrok-free.dev TLS, UI, health, readiness, unauthenticated denial and tenant session
