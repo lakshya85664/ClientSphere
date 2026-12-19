@@ -11,3 +11,4 @@ COPY tests ./tests
 COPY db ./db
 USER node
 CMD ["node","node_modules/next/dist/bin/next","start","-H","0.0.0.0"]
+LABEL org.opencontainers.image.source=https://github.com/lakshya85664/ClientSphere
